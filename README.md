@@ -1,9 +1,9 @@
 # Teste Caixa Cinza com Supabase e Postman
 
-**Aluno:** Giovanni Rodrigues Galli (RA 248702)
-**Disciplina:** AS406TSN1 UX/UI e Testes de Software (UniFacens, 2026/2)
-**Repositório:** https://github.com/jhonnyred/teste_caixa_cinza_supabase
-**Data de execução dos testes:** 30/11/2026
+- **Aluno:** Giovanni Rodrigues Galli (RA 248702)
+- **Disciplina:** AS406TSN1 UX/UI e Testes de Software (UniFacens, 2026/2)
+- **Repositório:** https://github.com/jhonnyred/teste_caixa_cinza_supabase
+- **Data de execução dos testes:** 30/11/2026
 
 ## Estrutura do repositório
 
