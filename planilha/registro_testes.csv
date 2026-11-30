@@ -1,0 +1,12 @@
+ID do teste,Cenário,Entrada,Resultado esperado,Resultado obtido,Status,Observações
+CT01,Login válido,"email: 248702@facens.br
+password: senha correta ({{password}})",Status 200 + access_token,"200 OK (1,63 s). Retornou access_token (JWT), token_type bearer, expires_in 3600 e user.email = 248702@facens.br. Testes 4/4.",Sucesso,Token salvo automaticamente na variável {{access_token}}.
+CT02,Senha incorreta,"email: 248702@facens.br
+password: SenhaErrada#2026",Erro de autenticação,"400 Bad Request (454 ms). error_code invalid_credentials, msg ""Invalid login credentials"". Sem token. Testes 5/5.",Sucesso,Nenhum token emitido.
+CT03,Usuário inexistente,"email: usuario.inexistente.248702@exemplo.com
+password: {{password}}",Acesso negado,"400 Bad Request (651 ms). error_code invalid_credentials, msg ""Invalid login credentials"". Sem token. Testes 5/5.",Sucesso,Resposta idêntica ao CT02: a API não revela se o e-mail existe (proteção contra enumeração de usuários).
+CT04,Campos vazios,"email: """"
+password: """"",Erro de validação,"400 Bad Request (258 ms). error_code validation_failed, msg ""missing email or phone"". Testes 5/5.",Sucesso,A mensagem cita apenas o e-mail; não informa que a senha também está vazia.
+CT05,Credenciais inválidas,"email: email-sem-arroba
+password: 123",Mensagem de erro,"400 Bad Request (323 ms). error_code invalid_credentials, msg ""Invalid login credentials"". Testes 4/4.",Sucesso,O formato do e-mail não é validado: retorna erro genérico de credencial em vez de erro de formato.
+CT06,Requisição sem apikey (extra),"Mesmo body do CT01, sem os headers apikey e Authorization","Status 401, acesso bloqueado","401 Unauthorized (59 ms). message ""No API key found in request"". Testes 2/2.",Sucesso,O gateway bloqueia a chamada antes de chegar ao serviço de autenticação.
